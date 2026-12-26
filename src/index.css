@@ -1,90 +1,52 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif;
-  --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-
-  --ease-apple: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-tactile: cubic-bezier(0.2, 0, 0, 1);
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --ease-calm: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 :root {
   color-scheme: light;
 
-  /* Semantic surfaces — Apple Light calibrated with DaymarkTokens */
-  --dm-canvas: #ffffff;
-  --dm-surface: #f5f5f7;
-  --dm-surface-elevated: #ffffff;
-  --dm-surface-subtle: #ebebf0;
+  --dm-bg: #ffffff;
+  --dm-bg-alt: #f5f5f7;
+  --dm-text: #1d1d1f;
+  --dm-text-secondary: #515154;
+  --dm-text-tertiary: #6e6e73;
 
-  /* Ink hierarchy */
-  --dm-ink: #1d1d1f;
-  --dm-ink-secondary: #515154;
-  --dm-ink-tertiary: #6e6e73;
+  --dm-blue: #0066cc;
+  --dm-blue-hover: #0052a3;
+  --dm-blue-text: #ffffff;
 
-  /* Hairlines */
-  --dm-hairline: rgba(29, 29, 31, 0.09);
-  --dm-hairline-strong: rgba(29, 29, 31, 0.16);
-
-  /* Signature Apple Blue accent (WCAG AA on light & white text on fill) */
-  --dm-accent: #0071e3;
-  --dm-accent-hover: #005bb5;
-  --dm-accent-ink: #0066cc;
-  --dm-accent-soft: rgba(0, 113, 227, 0.09);
-  --dm-accent-border: rgba(0, 113, 227, 0.22);
-
-  /* Liquid Glass floating chrome */
-  --dm-glass-bg: rgba(255, 255, 255, 0.88);
-  --dm-glass-border: rgba(29, 29, 31, 0.09);
-  --dm-glass-specular: rgba(255, 255, 255, 0.9);
-  --dm-glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.07), 0 1px 2px rgba(0, 0, 0, 0.04);
-
-  /* Card elevation */
-  --dm-card-shadow: 0 1px 2px rgba(0, 0, 0, 0.03), 0 12px 32px rgba(0, 0, 0, 0.04);
+  --dm-nav-bg: rgba(255, 255, 255, 0.92);
+  --dm-hairline: rgba(29, 29, 31, 0.1);
+  --dm-shot-shadow: 0 24px 64px rgba(0, 0, 0, 0.1), 0 2px 8px rgba(0, 0, 0, 0.05);
 }
 
 .dark {
   color-scheme: dark;
 
-  /* Semantic surfaces — OLED Pure Black calibrated with DaymarkTokens */
-  --dm-canvas: #000000;
-  --dm-surface: #111113;
-  --dm-surface-elevated: #1c1c1e;
-  --dm-surface-subtle: #262629;
+  --dm-bg: #000000;
+  --dm-bg-alt: #101012;
+  --dm-text: #f5f5f7;
+  --dm-text-secondary: #a1a1a6;
+  --dm-text-tertiary: #8e8e93;
 
-  /* Ink hierarchy */
-  --dm-ink: #f5f5f7;
-  --dm-ink-secondary: #a1a1a6;
-  --dm-ink-tertiary: #8e8e93;
+  --dm-blue: #2997ff;
+  --dm-blue-hover: #52acff;
+  --dm-blue-text: #000000;
 
-  /* Hairlines */
-  --dm-hairline: rgba(255, 255, 255, 0.1);
-  --dm-hairline-strong: rgba(255, 255, 255, 0.18);
-
-  /* Apple Blue calibrated for OLED dark legibility */
-  --dm-accent: #0a84ff;
-  --dm-accent-hover: #2997ff;
-  --dm-accent-ink: #409cff;
-  --dm-accent-soft: rgba(10, 132, 255, 0.15);
-  --dm-accent-border: rgba(64, 156, 255, 0.28);
-
-  /* Liquid Glass floating chrome */
-  --dm-glass-bg: rgba(18, 18, 20, 0.88);
-  --dm-glass-border: rgba(255, 255, 255, 0.13);
-  --dm-glass-specular: rgba(255, 255, 255, 0.12);
-  --dm-glass-shadow: 0 12px 40px rgba(0, 0, 0, 0.65), 0 1px 0 rgba(255, 255, 255, 0.06) inset;
-
-  /* Card elevation */
-  --dm-card-shadow: 0 1px 0 rgba(255, 255, 255, 0.05) inset, 0 18px 48px rgba(0, 0, 0, 0.5);
+  --dm-nav-bg: rgba(0, 0, 0, 0.88);
+  --dm-hairline: rgba(245, 245, 247, 0.12);
+  --dm-shot-shadow: 0 28px 80px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.08);
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
     font-family: var(--font-sans);
-    background-color: var(--dm-canvas);
-    color: var(--dm-ink);
+    background-color: var(--dm-bg);
+    color: var(--dm-text);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
@@ -93,12 +55,14 @@
   body {
     margin: 0;
     min-height: 100vh;
-    background-color: var(--dm-canvas);
-    color: var(--dm-ink);
-    transition: background-color 220ms var(--ease-apple), color 220ms var(--ease-apple);
+    background-color: var(--dm-bg);
+    color: var(--dm-text);
+    transition: background-color 220ms var(--ease-calm), color 220ms var(--ease-calm);
   }
 
-  h1, h2, h3, h4 {
+  h1,
+  h2,
+  h3 {
     text-wrap: balance;
   }
 
@@ -107,43 +71,20 @@
   }
 
   ::selection {
-    background-color: var(--dm-accent-soft);
-    color: var(--dm-ink);
+    background-color: color-mix(in srgb, var(--dm-blue) 22%, transparent);
+    color: var(--dm-text);
   }
 }
 
-/* Liquid Glass surface — reserved strictly for floating chrome & pills */
-.liquid-glass {
-  background-color: var(--dm-glass-bg);
+.nav-backdrop {
+  background-color: var(--dm-nav-bg);
   backdrop-filter: saturate(180%) blur(20px);
   -webkit-backdrop-filter: saturate(180%) blur(20px);
-  border: 1px solid var(--dm-glass-border);
-  box-shadow: var(--dm-glass-shadow), inset 0 1px 0 var(--dm-glass-specular);
 }
 
-/* Tactile Apple/Emil Kowalski press response */
-.tactile {
-  transition:
-    transform 180ms var(--ease-apple),
-    background-color 180ms var(--ease-apple),
-    border-color 180ms var(--ease-apple),
-    color 180ms var(--ease-apple),
-    opacity 180ms var(--ease-apple);
-  will-change: transform;
-}
-
-.tactile:active {
-  transform: scale(0.97);
-}
-
-.tabular-nums {
-  font-variant-numeric: tabular-nums;
-}
-
-/* Focus ring — accessible, crisp Deep Sage */
 :focus-visible {
-  outline: 2px solid var(--dm-accent);
-  outline-offset: 2px;
+  outline: 2px solid var(--dm-blue);
+  outline-offset: 3px;
 }
 
 @media (prefers-reduced-motion: reduce) {
