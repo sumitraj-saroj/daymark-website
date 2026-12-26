@@ -27,12 +27,12 @@
   --dm-hairline: rgba(29, 29, 31, 0.09);
   --dm-hairline-strong: rgba(29, 29, 31, 0.16);
 
-  /* Signature Deep Sage accent (WCAG AA on light & white text on fill) */
-  --dm-accent: #2b6a58;
-  --dm-accent-hover: #225647;
-  --dm-accent-ink: #245b4b;
-  --dm-accent-soft: rgba(43, 106, 88, 0.09);
-  --dm-accent-border: rgba(43, 106, 88, 0.22);
+  /* Signature Apple Blue accent (WCAG AA on light & white text on fill) */
+  --dm-accent: #0071e3;
+  --dm-accent-hover: #005bb5;
+  --dm-accent-ink: #0066cc;
+  --dm-accent-soft: rgba(0, 113, 227, 0.09);
+  --dm-accent-border: rgba(0, 113, 227, 0.22);
 
   /* Liquid Glass floating chrome */
   --dm-glass-bg: rgba(255, 255, 255, 0.88);
@@ -62,12 +62,12 @@
   --dm-hairline: rgba(255, 255, 255, 0.1);
   --dm-hairline-strong: rgba(255, 255, 255, 0.18);
 
-  /* Deep Sage calibrated for OLED dark legibility */
-  --dm-accent: #3d8b74;
-  --dm-accent-hover: #4ba38a;
-  --dm-accent-ink: #66c2a5;
-  --dm-accent-soft: rgba(75, 163, 138, 0.14);
-  --dm-accent-border: rgba(102, 194, 165, 0.26);
+  /* Apple Blue calibrated for OLED dark legibility */
+  --dm-accent: #0a84ff;
+  --dm-accent-hover: #2997ff;
+  --dm-accent-ink: #409cff;
+  --dm-accent-soft: rgba(10, 132, 255, 0.15);
+  --dm-accent-border: rgba(64, 156, 255, 0.28);
 
   /* Liquid Glass floating chrome */
   --dm-glass-bg: rgba(18, 18, 20, 0.88);

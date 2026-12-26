@@ -49,7 +49,7 @@ const SAMPLE_ENTRIES: SampleEntry[] = [
     snippet:
       'Left the phone on airplane mode for an hour. The cedar trees smelled sharp after the fog lifted.',
     journal: 'Personal',
-    journalDot: '#2B6A58',
+    journalDot: '#0071E3',
     weather: '14°C Overcast',
     place: 'Shimogyo Ward',
     mood: 'Calm',
@@ -69,7 +69,7 @@ const SAMPLE_ENTRIES: SampleEntry[] = [
     snippet:
       'Anything worth keeping for twenty years should live in plain Markdown and SQLite—never behind a subscription.',
     journal: 'Field Notes',
-    journalDot: '#3B6EA5',
+    journalDot: '#5856D6',
     weather: '17°C Clear',
     place: 'Home Study',
     mood: 'Focused',
@@ -88,7 +88,7 @@ const SAMPLE_ENTRIES: SampleEntry[] = [
     snippet:
       'Recorded a two-minute voice note while the kettle boiled, then sketched the window shadows.',
     journal: 'Personal',
-    journalDot: '#2B6A58',
+    journalDot: '#0071E3',
     weather: '12°C Light Rain',
     place: 'Home',
     mood: 'Grateful',
@@ -311,11 +311,11 @@ export function ProductShowcase() {
                       </p>
                       <div className="mt-1.5 space-y-1">
                         <div className="flex items-center gap-2 rounded-lg px-2.5 py-1 text-[12.5px] text-[var(--dm-ink-secondary)]">
-                          <span className="h-2 w-2 rounded-full bg-[#2B6A58]" />
+                          <span className="h-2 w-2 rounded-full bg-[#0071E3]" />
                           Personal
                         </div>
                         <div className="flex items-center gap-2 rounded-lg px-2.5 py-1 text-[12.5px] text-[var(--dm-ink-secondary)]">
-                          <span className="h-2 w-2 rounded-full bg-[#3B6EA5]" />
+                          <span className="h-2 w-2 rounded-full bg-[#5856D6]" />
                           Field Notes
                         </div>
                       </div>
