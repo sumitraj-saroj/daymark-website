@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 256" width="880" height="256" role="img" aria-labelledby="title">
+  <title id="title">Daymark horizontal lockup — Sea Blue (#4EC1FC)</title>
+  <g id="symbol" fill="#4EC1FC">
+    <path id="ribbon" d="M 48 30 H 74 A 12 12 0 0 1 86 42 V 238 L 61 213 L 36 238 V 42 A 12 12 0 0 1 48 30 Z"/>
+    <path id="sun-arc" d="M 104 30 H 124 A 96 96 0 0 1 124 222 H 104 V 174 H 124 A 48 48 0 0 0 124 78 H 104 Z"/>
+  </g>
+  <g id="wordmark">
+    <text x="272" y="172" fill="#1C1C1E" font-family="'Plus Jakarta Sans', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="144" font-weight="700" letter-spacing="-4">Daymark</text>
+  </g>
+</svg>

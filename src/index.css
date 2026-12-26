@@ -1,0 +1,162 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif;
+  --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --ease-apple: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-tactile: cubic-bezier(0.2, 0, 0, 1);
+}
+
+:root {
+  color-scheme: light;
+
+  /* Semantic surfaces — Apple Light calibrated with DaymarkTokens */
+  --dm-canvas: #ffffff;
+  --dm-surface: #f5f5f7;
+  --dm-surface-elevated: #ffffff;
+  --dm-surface-subtle: #ebebf0;
+
+  /* Ink hierarchy */
+  --dm-ink: #1d1d1f;
+  --dm-ink-secondary: #515154;
+  --dm-ink-tertiary: #6e6e73;
+
+  /* Hairlines */
+  --dm-hairline: rgba(29, 29, 31, 0.09);
+  --dm-hairline-strong: rgba(29, 29, 31, 0.16);
+
+  /* Signature Deep Sage accent (WCAG AA on light & white text on fill) */
+  --dm-accent: #2b6a58;
+  --dm-accent-hover: #225647;
+  --dm-accent-ink: #245b4b;
+  --dm-accent-soft: rgba(43, 106, 88, 0.09);
+  --dm-accent-border: rgba(43, 106, 88, 0.22);
+
+  /* Liquid Glass floating chrome */
+  --dm-glass-bg: rgba(255, 255, 255, 0.88);
+  --dm-glass-border: rgba(29, 29, 31, 0.09);
+  --dm-glass-specular: rgba(255, 255, 255, 0.9);
+  --dm-glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.07), 0 1px 2px rgba(0, 0, 0, 0.04);
+
+  /* Card elevation */
+  --dm-card-shadow: 0 1px 2px rgba(0, 0, 0, 0.03), 0 12px 32px rgba(0, 0, 0, 0.04);
+}
+
+.dark {
+  color-scheme: dark;
+
+  /* Semantic surfaces — OLED Pure Black calibrated with DaymarkTokens */
+  --dm-canvas: #000000;
+  --dm-surface: #111113;
+  --dm-surface-elevated: #1c1c1e;
+  --dm-surface-subtle: #262629;
+
+  /* Ink hierarchy */
+  --dm-ink: #f5f5f7;
+  --dm-ink-secondary: #a1a1a6;
+  --dm-ink-tertiary: #8e8e93;
+
+  /* Hairlines */
+  --dm-hairline: rgba(255, 255, 255, 0.1);
+  --dm-hairline-strong: rgba(255, 255, 255, 0.18);
+
+  /* Deep Sage calibrated for OLED dark legibility */
+  --dm-accent: #3d8b74;
+  --dm-accent-hover: #4ba38a;
+  --dm-accent-ink: #66c2a5;
+  --dm-accent-soft: rgba(75, 163, 138, 0.14);
+  --dm-accent-border: rgba(102, 194, 165, 0.26);
+
+  /* Liquid Glass floating chrome */
+  --dm-glass-bg: rgba(18, 18, 20, 0.88);
+  --dm-glass-border: rgba(255, 255, 255, 0.13);
+  --dm-glass-specular: rgba(255, 255, 255, 0.12);
+  --dm-glass-shadow: 0 12px 40px rgba(0, 0, 0, 0.65), 0 1px 0 rgba(255, 255, 255, 0.06) inset;
+
+  /* Card elevation */
+  --dm-card-shadow: 0 1px 0 rgba(255, 255, 255, 0.05) inset, 0 18px 48px rgba(0, 0, 0, 0.5);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: var(--dm-canvas);
+    color: var(--dm-ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--dm-canvas);
+    color: var(--dm-ink);
+    transition: background-color 220ms var(--ease-apple), color 220ms var(--ease-apple);
+  }
+
+  h1, h2, h3, h4 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background-color: var(--dm-accent-soft);
+    color: var(--dm-ink);
+  }
+}
+
+/* Liquid Glass surface — reserved strictly for floating chrome & pills */
+.liquid-glass {
+  background-color: var(--dm-glass-bg);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  border: 1px solid var(--dm-glass-border);
+  box-shadow: var(--dm-glass-shadow), inset 0 1px 0 var(--dm-glass-specular);
+}
+
+/* Tactile Apple/Emil Kowalski press response */
+.tactile {
+  transition:
+    transform 180ms var(--ease-apple),
+    background-color 180ms var(--ease-apple),
+    border-color 180ms var(--ease-apple),
+    color 180ms var(--ease-apple),
+    opacity 180ms var(--ease-apple);
+  will-change: transform;
+}
+
+.tactile:active {
+  transform: scale(0.97);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Focus ring — accessible, crisp Deep Sage */
+:focus-visible {
+  outline: 2px solid var(--dm-accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
